@@ -6,19 +6,8 @@ import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import "@openzeppelin/contracts/utils/Pausable.sol";
+import "../interfaces/IINRStablecoin.sol";
 
-/**
- * @title IINRStablecoin
- * @notice Интерфейс для взаимодействия с основным контрактом INR-S.
- */
-interface IINRStablecoin is IERC20 {
-    /**
-     * @notice Проверяет, находится ли адрес в черном списке.
-     * @param account Адрес для проверки.
-     * @return true, если адрес заблокирован.
-     */
-    function isBlacklisted(address account) external view returns (bool);
-}
 
 /**
  * @title INRStaking
