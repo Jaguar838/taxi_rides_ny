@@ -209,7 +209,6 @@
 			}
 		],
 		"devdoc": {
-			"details": "Интерфейс нашего стейблкоина с функцией проверки черного списка.",
 			"events": {
 				"Approval(address,address,uint256)": {
 					"details": "Emitted when the allowance of a `spender` for an `owner` is set by a call to {approve}. `value` is the new allowance."
@@ -239,7 +238,6 @@
 					"details": "Moves a `value` amount of tokens from `from` to `to` using the allowance mechanism. `value` is then deducted from the caller's allowance. Returns a boolean value indicating whether the operation succeeded. Emits a {Transfer} event."
 				}
 			},
-			"title": "IINRStablecoin",
 			"version": 1
 		},
 		"userdoc": {
@@ -320,6 +318,14 @@
 				"dweb:/ipfs/Qmax9WHBnVsZP46ZxEMNRQpLQnrdE4dK8LehML1Py8FowF"
 			]
 		},
+		"@openzeppelin/contracts/utils/Pausable.sol": {
+			"keccak256": "0xdb484371dfbb848cb6f5d70464e9ac9b2900e4164ead76bbce4fef0b44bcc68f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f9d6f6f6600a2bec622f699081b58350873b5e63ce05464d17d674a290bb8a7c",
+				"dweb:/ipfs/QmQKVzSQY1PM3Bid4QhgVVZyx6B4Jx7XgaQzLKHj38vJz8"
+			]
+		},
 		"@openzeppelin/contracts/utils/ReentrancyGuard.sol": {
 			"keccak256": "0xa516cbf1c7d15d3517c2d668601ce016c54395bf5171918a14e2686977465f53",
 			"license": "MIT",
@@ -345,11 +351,11 @@
 			]
 		},
 		"contracts/staking/INRStaking.sol": {
-			"keccak256": "0xed4e460705f4474ab6d1091146d8dcf4fa4582200a5854597fd9173a063eb5aa",
+			"keccak256": "0x4321beb3c4e6c58daf140d23856c543cdd071824a8788090fc6e7b70d77e77ab",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://ca3ff22011ed765066d3535549f55fdfbe01d2bfd2fff91192ff82fcb3d19530",
-				"dweb:/ipfs/QmYwPZZ4vRRb4R8irymKmmGW2Co5XC78Qd78Spu5hFfUxS"
+				"bzz-raw://65385db89393f9e013ffe0f159c454cef191f4bd8ae5a83cfcc46e898173a168",
+				"dweb:/ipfs/QmcwHVgvAW1NdQJifHnBDn7taM929iApWcqd6J1pFwszsP"
 			]
 		}
 	},
