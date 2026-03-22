@@ -228,6 +228,14 @@
 				"balanceOf(address)": {
 					"details": "Returns the value of tokens owned by `account`."
 				},
+				"isBlacklisted(address)": {
+					"params": {
+						"account": "Адрес для проверки."
+					},
+					"returns": {
+						"_0": "true, если адрес заблокирован."
+					}
+				},
 				"totalSupply()": {
 					"details": "Returns the value of tokens in existence."
 				},
@@ -238,11 +246,17 @@
 					"details": "Moves a `value` amount of tokens from `from` to `to` using the allowance mechanism. `value` is then deducted from the caller's allowance. Returns a boolean value indicating whether the operation succeeded. Emits a {Transfer} event."
 				}
 			},
+			"title": "IINRStablecoin",
 			"version": 1
 		},
 		"userdoc": {
 			"kind": "user",
-			"methods": {},
+			"methods": {
+				"isBlacklisted(address)": {
+					"notice": "Проверяет, находится ли адрес в черном списке."
+				}
+			},
+			"notice": "Интерфейс для взаимодействия с основным контрактом INR-S.",
 			"version": 1
 		}
 	},
@@ -351,11 +365,11 @@
 			]
 		},
 		"contracts/staking/INRStaking.sol": {
-			"keccak256": "0x4321beb3c4e6c58daf140d23856c543cdd071824a8788090fc6e7b70d77e77ab",
+			"keccak256": "0xa09dd29dd1b3a2322758f96d1907fcb6eec3a5e3f6865b5e8426b68028fdd63b",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://65385db89393f9e013ffe0f159c454cef191f4bd8ae5a83cfcc46e898173a168",
-				"dweb:/ipfs/QmcwHVgvAW1NdQJifHnBDn7taM929iApWcqd6J1pFwszsP"
+				"bzz-raw://2ef47d616131c026ea39558c4e62b22fd60ca02f0e9a13ea95979d5b2e0a1727",
+				"dweb:/ipfs/QmSvAAHmWj6ybZ74fHh6KYZUdCmcjWYnqW88YnB64k2XDr"
 			]
 		}
 	},

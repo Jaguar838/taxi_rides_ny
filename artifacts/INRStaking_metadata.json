@@ -649,6 +649,8 @@
 			}
 		],
 		"devdoc": {
+			"author": "Gemini & AI Collaboration",
+			"details": "Реализует защиту от флеш-лоанов, поддержку налогов токена и функции экстренного изъятия.",
 			"errors": {
 				"EnforcedPause()": [
 					{
@@ -691,6 +693,39 @@
 			},
 			"kind": "dev",
 			"methods": {
+				"constructor": {
+					"params": {
+						"_rewardToken": "Адрес токена вознаграждения.",
+						"_stakingToken": "Адрес токена для стекинга.",
+						"initialOwner": "Адрес администратора контракта."
+					}
+				},
+				"earned(address)": {
+					"params": {
+						"account": "Адрес пользователя."
+					},
+					"returns": {
+						"_0": "Количество заработанных токенов вознаграждения."
+					}
+				},
+				"emergencySweep(address,address)": {
+					"details": "Только для адресов, находящихся в черном списке основного токена.",
+					"params": {
+						"receiver": "Адрес для получения изъятых средств (не должен быть в черном списке).",
+						"user": "Адрес заблокированного пользователя."
+					}
+				},
+				"lastTimeRewardApplicable()": {
+					"returns": {
+						"_0": "Текущее время или время окончания периода (смотря что меньше)."
+					}
+				},
+				"notifyRewardAmount(uint256)": {
+					"details": "Требует предварительного перевода токенов вознаграждения на контракт.",
+					"params": {
+						"reward": "Сумма наград для распределения в течение rewardsDuration."
+					}
+				},
 				"owner()": {
 					"details": "Returns the address of the current owner."
 				},
@@ -700,15 +735,118 @@
 				"renounceOwnership()": {
 					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
 				},
+				"rewardPerToken()": {
+					"returns": {
+						"_0": "Рассчитанное значение с учетом PRECISION."
+					}
+				},
+				"setRewardsDuration(uint256)": {
+					"details": "Можно вызвать только после завершения текущего периода.",
+					"params": {
+						"_duration": "Новая длительность в секундах."
+					}
+				},
+				"stake(uint256)": {
+					"details": "Учитывает возможные комиссии (налоги) при переводе токена. Записывает блок для защиты от флеш-лоанов.",
+					"params": {
+						"amount": "Количество токенов для внесения."
+					}
+				},
 				"transferOwnership(address)": {
 					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				},
+				"withdraw(uint256)": {
+					"details": "Запрещает вывод в том же блоке, где было совершено внесение (защита от Flash Loan).",
+					"params": {
+						"amount": "Количество токенов для вывода."
+					}
 				}
 			},
+			"stateVariables": {
+				"PRECISION": {
+					"details": "Точность расчетов для исключения потери данных при делении."
+				}
+			},
+			"title": "INRStaking",
 			"version": 1
 		},
 		"userdoc": {
 			"kind": "user",
-			"methods": {},
+			"methods": {
+				"MAX_REWARD_RATE()": {
+					"notice": "Максимально допустимая скорость начисления наград (1000 токенов/сек)."
+				},
+				"_balances(address)": {
+					"notice": "Баланс стекинга каждого пользователя."
+				},
+				"earned(address)": {
+					"notice": "Рассчитывает общую сумму заработанных наград для конкретного аккаунта."
+				},
+				"emergencySweep(address,address)": {
+					"notice": "Принудительно изымает средства заблокированного пользователя."
+				},
+				"getReward()": {
+					"notice": "Переводит все заработанные награды на кошелек пользователя."
+				},
+				"lastStakeBlock(address)": {
+					"notice": "Номер блока последнего внесения средств (защита от Flash Loan)."
+				},
+				"lastTimeRewardApplicable()": {
+					"notice": "Возвращает метку времени, актуальную для расчета наград."
+				},
+				"lastUpdateTime()": {
+					"notice": "Метка времени последнего обновления данных о наградах."
+				},
+				"notifyRewardAmount(uint256)": {
+					"notice": "Загружает бюджет наград и рассчитывает rewardRate."
+				},
+				"pause()": {
+					"notice": "Ставит контракт на паузу (запрещает stake и getReward). "
+				},
+				"periodFinish()": {
+					"notice": "Время окончания текущего периода распределения наград."
+				},
+				"rewardPerToken()": {
+					"notice": "Рассчитывает текущее значение накопленных наград на один токен в стекинге."
+				},
+				"rewardPerTokenStored()": {
+					"notice": "Накопленное значение наград на одну единицу токена (хранится для оптимизации)."
+				},
+				"rewardRate()": {
+					"notice": "Количество наград, распределяемых в секунду."
+				},
+				"rewardToken()": {
+					"notice": "Токен, в котором выплачиваются вознаграждения."
+				},
+				"rewards(address)": {
+					"notice": "Накопленные, но еще не выплаченные награды пользователя."
+				},
+				"rewardsDuration()": {
+					"notice": "Длительность периода распределения наград (по умолчанию 7 дней)."
+				},
+				"setRewardsDuration(uint256)": {
+					"notice": "Устанавливает новую длительность периода распределения наград."
+				},
+				"stake(uint256)": {
+					"notice": "Вносит токены в стекинг."
+				},
+				"stakingToken()": {
+					"notice": "Токен, который пользователи вносят в стекинг."
+				},
+				"totalSupply()": {
+					"notice": "Общее количество токенов, находящихся в стекинге."
+				},
+				"unpause()": {
+					"notice": "Снимает контракт с паузы. "
+				},
+				"userRewardPerTokenPaid(address)": {
+					"notice": "Значение rewardPerToken на момент последнего взаимодействия пользователя."
+				},
+				"withdraw(uint256)": {
+					"notice": "Выводит токены из стекинга."
+				}
+			},
+			"notice": "Контракт стекинга для токенов INRS с механизмом вознаграждения Synthetix.",
 			"version": 1
 		}
 	},
@@ -817,11 +955,11 @@
 			]
 		},
 		"contracts/staking/INRStaking.sol": {
-			"keccak256": "0x4321beb3c4e6c58daf140d23856c543cdd071824a8788090fc6e7b70d77e77ab",
+			"keccak256": "0xa09dd29dd1b3a2322758f96d1907fcb6eec3a5e3f6865b5e8426b68028fdd63b",
 			"license": "MIT",
 			"urls": [
-				"bzz-raw://65385db89393f9e013ffe0f159c454cef191f4bd8ae5a83cfcc46e898173a168",
-				"dweb:/ipfs/QmcwHVgvAW1NdQJifHnBDn7taM929iApWcqd6J1pFwszsP"
+				"bzz-raw://2ef47d616131c026ea39558c4e62b22fd60ca02f0e9a13ea95979d5b2e0a1727",
+				"dweb:/ipfs/QmSvAAHmWj6ybZ74fHh6KYZUdCmcjWYnqW88YnB64k2XDr"
 			]
 		}
 	},
