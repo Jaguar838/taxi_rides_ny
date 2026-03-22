@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.deps/
+
+# Build artifacts
+/artifacts/
+cache/
+
+# Environment files
+.env
+*.env
+
+# IDE files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Swap files
+*.swp
+
+remix.config.json
